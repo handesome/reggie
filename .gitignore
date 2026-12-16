@@ -1,0 +1,27 @@
+# ===== 编译产物（Maven 生成，不要提交）=====
+target/
+*.class
+
+# ===== IDE / 编辑器配置（每个人本地不一样，不要提交）=====
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.project
+.classpath
+
+# ===== 日志与本机运行时产生的文件 =====
+*.log
+logs/
+dump.rdb
+
+# ===== Trae 工具的本地目录（含会话附件，不属于源码）=====
+.trae/
+
+# ===== 操作系统文件 =====
+.DS_Store
+Thumbs.db
+
+# 说明：src/main/resources/pic/ 是项目自带的图片资源，要保留，故意不排除

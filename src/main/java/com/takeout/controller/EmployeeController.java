@@ -10,6 +10,7 @@ import com.takeout.utils.BaseContext;
 import com.takeout.utils.MD5Util;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.*;
 
@@ -33,6 +34,9 @@ public class EmployeeController {
 
     @Autowired
     private EmployeeService employeeService;
+
+    @Autowired
+    private RedisTemplate redisTemplate;
 
     /**
      * @param request 如果登陆成功把对象放入Session中，方便后续拿取
@@ -65,6 +69,8 @@ public class EmployeeController {
             log.info("登陆成功，账户存入session");
             //员工id存入session，
             request.getSession().setAttribute("employee",empResult.getId());
+            //同时把员工id写入Redis，LoginCheckFilter是靠读取Redis中的employee判断后台是否已登录
+            redisTemplate.opsForValue().set("employee", empResult.getId());
             //引入BaseContext的工具类，将存入session的员工信息拿出来，保存到ThreadLocal下，方便拿不到Request的类获取用户Id
             BaseContext.setCurrentId(empResult.getId());
             //把员工对象存入localStorage作用域
@@ -81,6 +87,8 @@ public class EmployeeController {
         //尝试删除
         try {
             request.getSession().removeAttribute("employee");
+            //登录态同时存在Redis里，登出时一并清掉
+            redisTemplate.delete("employee");
         }catch (Exception e){
             //删除失败
             return Result.error("登出失败");

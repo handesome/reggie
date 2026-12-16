@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.cc.mapper.SetmealMapper">
+<mapper namespace="com.takeout.mapper.SetmealMapper">
 
     <!-- 通用查询映射结果 -->
     <resultMap id="BaseResultMap" type="com.takeout.pojo.Setmeal">
@@ -35,6 +35,17 @@
         </if>
         limit #{page} , #{pageSize}
     </select>
+    <!--套餐总数，配合分页显示"共多少条"-->
+    <select id="countSetmeal" resultType="int">
+        select count(*)
+        From setmeal s,category c
+        Where s.category_id=c.id
+        <if test="name!=null">
+        and
+            c.name like '%' #{name} '%'
+        </if>
+    </select>
+
     <select id="getSetmealData" resultType="com.takeout.dto.SetmealDto">
         select s.*, c.name as categoryName
         From setmeal s,

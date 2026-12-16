@@ -69,6 +69,8 @@ public class SetmealController {
         List<SetmealDish> resultList=setmealMapper.listSetmeal(page-1, pageSize, name);
         //将分页对象setRecords，不然的话前端不识别。
         page1.setRecords(resultList);
+        //设置总条数，否则前端分页栏一直显示"共 0 条"
+        page1.setTotal(setmealMapper.countSetmeal(name));
         return Result.success(page1);
     }
 

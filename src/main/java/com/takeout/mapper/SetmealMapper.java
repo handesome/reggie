@@ -5,6 +5,7 @@ import com.takeout.pojo.Setmeal;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.takeout.pojo.SetmealDish;
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Param;
 
 import java.util.List;
 
@@ -19,7 +20,9 @@ import java.util.List;
 @Mapper
 public interface SetmealMapper extends BaseMapper<Setmeal> {
 
-    List<SetmealDish> listSetmeal(int page, int pageSize, String name);
+    List<SetmealDish> listSetmeal(@Param("page") int page, @Param("pageSize") int pageSize, @Param("name") String name);
+
+    int countSetmeal(@Param("name") String name);
 
     SetmealDto getSetmealData(Long id);
 }

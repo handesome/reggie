@@ -9,7 +9,7 @@ spring:
       driver-class-name: com.mysql.cj.jdbc.Driver
       url: jdbc:mysql://localhost:3306/ruiji?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&zeroDateTimeBehavior=convertToNull&useSSL=false&allowPublicKeyRetrieval=true
       username: root
-      password: 333
+      password: 123456
 #  shardingsphere: # 默认在启动类里排除掉了主从的数据库启动模式，采用单一数据库模式方便开发
 #    datasource:
 #      names:
